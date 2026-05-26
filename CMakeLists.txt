@@ -8,6 +8,9 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_executable(riscv_ai_sim
     src/main.cpp
     src/instruction.cpp
+    src/config.cpp
+    src/stats.cpp
+    src/simulator.cpp
 )
 
 target_include_directories(riscv_ai_sim PRIVATE include)

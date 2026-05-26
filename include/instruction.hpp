@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <string>
+#include <vector>
 
 enum class Opcode { ADD, SUB, MUL, LOAD, STORE, BEQ, NOP };
 
@@ -19,3 +20,10 @@ struct Instruction {
 std::string opcode_to_string(Opcode opcode);
 int parse_register(const std::string& reg);
 std::string instruction_to_string(const Instruction& instr);
+Instruction parse_instruction_line(const std::string& line);
+std::vector<Instruction> load_trace(const std::string& path);
+
+class TraceParser {
+public:
+    static std::vector<Instruction> parse(const std::string& path);
+};

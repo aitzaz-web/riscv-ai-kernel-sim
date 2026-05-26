@@ -1,17 +1,19 @@
 #include <iostream>
 
+#include "config.hpp"
 #include "instruction.hpp"
+#include "simulator.hpp"
 
-int main() {
-    std::cout << "RISC-V AI Kernel Simulator initialized.\n";
+int main(int argc, char* argv[]) {
+    if (argc < 2) {
+        std::cerr << "Usage: " << argv[0] << " <trace_file>\n";
+        return 1;
+    }
 
-    Instruction add_instr{};
-    add_instr.opcode = Opcode::ADD;
-    add_instr.rd = 1;
-    add_instr.rs1 = 2;
-    add_instr.rs2 = 3;
-    add_instr.pc = 0;
+    const auto trace = TraceParser::parse(argv[1]);
+    InOrderSimulator simulator(default_sim_config());
+    const SimStats stats = simulator.run(trace);
+    stats.print(std::cout);
 
-    std::cout << instruction_to_string(add_instr) << '\n';
     return 0;
 }

@@ -1,6 +1,7 @@
-# Simple instruction trace (placeholder format)
-# pc    opcode   rd rs1 rs2 imm
-0x0000  addi     x1 x0  4
-0x0004  addi     x2 x0  8
-0x0008  add      x3 x1  x2
-0x000c  sw       x3 x0  0
+# simple AI-style trace
+LOAD x1 x10 0
+LOAD x2 x11 0
+MUL x3 x1 x2
+ADD x4 x4 x3
+STORE x4 x12 0
+NOP
