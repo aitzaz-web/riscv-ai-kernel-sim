@@ -20,6 +20,7 @@ struct SimStats {
     uint64_t dram_accesses = 0;
     uint64_t memory_instructions = 0;
     uint64_t memory_cycles = 0;
+    uint64_t pipeline_stall_cycles = 0;
 
     double ipc() const;
     void print(std::ostream& os) const;

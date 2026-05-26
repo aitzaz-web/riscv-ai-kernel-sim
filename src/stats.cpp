@@ -25,4 +25,7 @@ void SimStats::print(std::ostream& os) const {
     os << "L2 misses: " << l2_misses << '\n';
     os << "L2 hit rate: " << l2_hit_rate << '\n';
     os << "DRAM accesses: " << dram_accesses << '\n';
+    if (pipeline_stall_cycles > 0) {
+        os << "Pipeline stall cycles: " << pipeline_stall_cycles << '\n';
+    }
 }

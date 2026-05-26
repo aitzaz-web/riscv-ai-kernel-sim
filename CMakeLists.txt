@@ -13,6 +13,7 @@ add_executable(riscv_ai_sim
     src/simulator.cpp
     src/cache.cpp
     src/memory_system.cpp
+    src/pipeline_simulator.cpp
 )
 
 target_include_directories(riscv_ai_sim PRIVATE include)
