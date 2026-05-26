@@ -1,5 +1,7 @@
 #include "stats.hpp"
 
+#include "config.hpp"
+
 #include <iomanip>
 
 double SimStats::ipc() const {
@@ -35,4 +37,28 @@ void SimStats::print(std::ostream& os) const {
     os << "Issued instructions: " << issued_instructions << '\n';
     os << "Completed instructions: " << completed_instructions << '\n';
     os << "Commit stalls: " << commit_stalls << '\n';
+}
+
+void SimStats::print_csv_header(std::ostream& os) const {
+    os << "mode,trace,instructions,cycles,ipc,l1_accesses,l1_hits,l1_misses,l1_hit_rate,"
+          "l2_accesses,l2_hits,l2_misses,l2_hit_rate,dram_accesses,memory_instructions,"
+          "memory_cycles,rob_full_stalls,iq_full_stalls,phys_reg_stalls,dispatch_stalls,"
+          "issued_instructions,completed_instructions,commit_stalls,rob_size,issue_queue_"
+          "size,physical_registers,dispatch_width,issue_width,commit_width,l1_size,l2_size,"
+          "dram_latency\n";
+}
+
+void SimStats::print_csv_row(std::ostream& os, const std::string& mode, const std::string& trace,
+                             const SimConfig& config) const {
+    os << std::fixed << std::setprecision(6);
+    os << mode << ',' << trace << ',' << instructions << ',' << cycles << ',' << ipc() << ','
+       << l1_accesses << ',' << l1_hits << ',' << l1_misses << ',' << l1_hit_rate << ','
+       << l2_accesses << ',' << l2_hits << ',' << l2_misses << ',' << l2_hit_rate << ','
+       << dram_accesses << ',' << memory_instructions << ',' << memory_cycles << ','
+       << rob_full_stalls << ',' << iq_full_stalls << ',' << phys_reg_stalls << ','
+       << dispatch_stalls << ',' << issued_instructions << ',' << completed_instructions
+       << ',' << commit_stalls << ',' << config.rob_size << ',' << config.issue_queue_size
+       << ',' << config.physical_registers << ',' << config.dispatch_width << ','
+       << config.issue_width << ',' << config.commit_width << ',' << config.l1.size_bytes
+       << ',' << config.l2.size_bytes << ',' << config.dram_latency << '\n';
 }

@@ -2,6 +2,9 @@
 
 #include <cstdint>
 #include <iosfwd>
+#include <string>
+
+struct SimConfig;
 
 struct SimStats {
     uint64_t instructions = 0;
@@ -32,4 +35,7 @@ struct SimStats {
 
     double ipc() const;
     void print(std::ostream& os) const;
+    void print_csv_header(std::ostream& os) const;
+    void print_csv_row(std::ostream& os, const std::string& mode, const std::string& trace,
+                        const SimConfig& config) const;
 };
