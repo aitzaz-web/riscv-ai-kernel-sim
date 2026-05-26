@@ -28,4 +28,11 @@ void SimStats::print(std::ostream& os) const {
     if (pipeline_stall_cycles > 0) {
         os << "Pipeline stall cycles: " << pipeline_stall_cycles << '\n';
     }
+    os << "ROB full stalls: " << rob_full_stalls << '\n';
+    os << "IQ full stalls: " << iq_full_stalls << '\n';
+    os << "Phys reg stalls: " << phys_reg_stalls << '\n';
+    os << "Dispatch stalls: " << dispatch_stalls << '\n';
+    os << "Issued instructions: " << issued_instructions << '\n';
+    os << "Completed instructions: " << completed_instructions << '\n';
+    os << "Commit stalls: " << commit_stalls << '\n';
 }

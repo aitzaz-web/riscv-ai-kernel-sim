@@ -4,6 +4,7 @@
 
 #include "config.hpp"
 #include "instruction.hpp"
+#include "ooo_simulator.hpp"
 #include "pipeline_simulator.hpp"
 #include "simulator.hpp"
 
@@ -12,7 +13,7 @@ namespace {
 void print_usage(const char* program) {
     std::cerr << "Usage:\n"
               << "  " << program << " <trace_file>\n"
-              << "  " << program << " --mode <inorder|pipeline> --trace <trace_file>\n";
+              << "  " << program << " --mode <inorder|pipeline|ooo> --trace <trace_file>\n";
 }
 
 }  // namespace
@@ -51,8 +52,8 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    if (mode != "inorder" && mode != "pipeline") {
-        std::cerr << "Invalid mode: " << mode << " (expected inorder or pipeline)\n";
+    if (mode != "inorder" && mode != "pipeline" && mode != "ooo") {
+        std::cerr << "Invalid mode: " << mode << " (expected inorder, pipeline, or ooo)\n";
         return 1;
     }
 
@@ -64,6 +65,9 @@ int main(int argc, char* argv[]) {
 
     if (mode == "pipeline") {
         PipelineSimulator simulator(config);
+        stats = simulator.run(trace);
+    } else if (mode == "ooo") {
+        OutOfOrderSimulator simulator(config);
         stats = simulator.run(trace);
     } else {
         InOrderSimulator simulator(config);

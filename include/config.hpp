@@ -24,6 +24,16 @@ struct SimConfig {
         12,
     };
     int dram_latency = 100;
+
+    size_t rob_size = 64;
+    size_t issue_queue_size = 32;
+    size_t physical_registers = 128;
+    size_t dispatch_width = 2;
+    size_t issue_width = 2;
+    size_t commit_width = 2;
+    size_t num_alu_units = 2;
+    size_t num_mul_units = 1;
+    size_t num_mem_units = 1;
 };
 
 SimConfig default_sim_config();

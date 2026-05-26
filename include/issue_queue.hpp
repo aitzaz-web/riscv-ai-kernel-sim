@@ -27,6 +27,7 @@ public:
     size_t capacity() const;
 
     void insert(IssueQueueEntry entry);
+    void reinsert(IssueQueueEntry entry);
     void wakeup(int phys_reg);
     std::vector<IssueQueueEntry> select_ready(size_t issue_width);
     void clear();

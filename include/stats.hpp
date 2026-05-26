@@ -22,6 +22,14 @@ struct SimStats {
     uint64_t memory_cycles = 0;
     uint64_t pipeline_stall_cycles = 0;
 
+    uint64_t rob_full_stalls = 0;
+    uint64_t iq_full_stalls = 0;
+    uint64_t phys_reg_stalls = 0;
+    uint64_t dispatch_stalls = 0;
+    uint64_t issued_instructions = 0;
+    uint64_t completed_instructions = 0;
+    uint64_t commit_stalls = 0;
+
     double ipc() const;
     void print(std::ostream& os) const;
 };

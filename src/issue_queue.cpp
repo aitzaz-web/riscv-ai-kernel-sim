@@ -41,6 +41,14 @@ void IssueQueue::insert(IssueQueueEntry entry) {
     entries_.push_back(entry);
 }
 
+void IssueQueue::reinsert(IssueQueueEntry entry) {
+    if (full()) {
+        throw std::runtime_error("issue queue is full");
+    }
+
+    entries_.push_back(entry);
+}
+
 void IssueQueue::wakeup(int phys_reg) {
     if (phys_reg < 0) {
         return;
