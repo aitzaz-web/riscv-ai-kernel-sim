@@ -24,3 +24,10 @@ add_executable(test_rob
 )
 
 target_include_directories(test_rob PRIVATE include)
+
+add_executable(test_register_renamer
+    tests/test_register_renamer.cpp
+    src/register_renamer.cpp
+)
+
+target_include_directories(test_register_renamer PRIVATE include)
