@@ -4,6 +4,7 @@
 
 #include "config.hpp"
 #include "instruction.hpp"
+#include "memory_system.hpp"
 #include "stats.hpp"
 
 class InOrderSimulator {
@@ -14,5 +15,8 @@ public:
 
 private:
     SimConfig config_;
-    int latency_for(const Instruction& instr) const;
+    MemorySystem memory_;
+
+    int latency_for(const Instruction& instr, uint64_t& memory_cycles_out);
+    void copy_memory_stats(SimStats& stats) const;
 };

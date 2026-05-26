@@ -11,6 +11,8 @@ add_executable(riscv_ai_sim
     src/config.cpp
     src/stats.cpp
     src/simulator.cpp
+    src/cache.cpp
+    src/memory_system.cpp
 )
 
 target_include_directories(riscv_ai_sim PRIVATE include)

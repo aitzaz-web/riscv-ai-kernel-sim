@@ -1,7 +1,6 @@
 #include "stats.hpp"
 
 #include <iomanip>
-#include <iostream>
 
 double SimStats::ipc() const {
     if (cycles == 0) {
@@ -15,4 +14,15 @@ void SimStats::print(std::ostream& os) const {
     os << "Instructions: " << instructions << '\n';
     os << "Cycles: " << cycles << '\n';
     os << "IPC: " << ipc() << '\n';
+    os << "Memory instructions: " << memory_instructions << '\n';
+    os << "Memory cycles: " << memory_cycles << '\n';
+    os << "L1 accesses: " << l1_accesses << '\n';
+    os << "L1 hits: " << l1_hits << '\n';
+    os << "L1 misses: " << l1_misses << '\n';
+    os << "L1 hit rate: " << l1_hit_rate << '\n';
+    os << "L2 accesses: " << l2_accesses << '\n';
+    os << "L2 hits: " << l2_hits << '\n';
+    os << "L2 misses: " << l2_misses << '\n';
+    os << "L2 hit rate: " << l2_hit_rate << '\n';
+    os << "DRAM accesses: " << dram_accesses << '\n';
 }

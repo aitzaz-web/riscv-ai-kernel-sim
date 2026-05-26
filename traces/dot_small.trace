@@ -1,0 +1,39 @@
+# workload: dot_product
+# n: 8
+# Register conventions:
+#   x10 = base pointer for array A / input
+#   x11 = base pointer for array B / weights
+#   x12 = base pointer for array C / output
+#   x1-x4 = temporaries (x4 = accumulator)
+LOAD x1 x10 0
+LOAD x2 x11 0
+MUL x3 x1 x2
+ADD x4 x4 x3
+LOAD x1 x10 4
+LOAD x2 x11 4
+MUL x3 x1 x2
+ADD x4 x4 x3
+LOAD x1 x10 8
+LOAD x2 x11 8
+MUL x3 x1 x2
+ADD x4 x4 x3
+LOAD x1 x10 12
+LOAD x2 x11 12
+MUL x3 x1 x2
+ADD x4 x4 x3
+LOAD x1 x10 16
+LOAD x2 x11 16
+MUL x3 x1 x2
+ADD x4 x4 x3
+LOAD x1 x10 20
+LOAD x2 x11 20
+MUL x3 x1 x2
+ADD x4 x4 x3
+LOAD x1 x10 24
+LOAD x2 x11 24
+MUL x3 x1 x2
+ADD x4 x4 x3
+LOAD x1 x10 28
+LOAD x2 x11 28
+MUL x3 x1 x2
+ADD x4 x4 x3
