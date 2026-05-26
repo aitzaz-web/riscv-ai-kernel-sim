@@ -31,3 +31,17 @@ add_executable(test_register_renamer
 )
 
 target_include_directories(test_register_renamer PRIVATE include)
+
+add_executable(test_issue_queue
+    tests/test_issue_queue.cpp
+    src/issue_queue.cpp
+)
+
+target_include_directories(test_issue_queue PRIVATE include)
+
+add_executable(test_functional_unit
+    tests/test_functional_unit.cpp
+    src/functional_unit.cpp
+)
+
+target_include_directories(test_functional_unit PRIVATE include)
