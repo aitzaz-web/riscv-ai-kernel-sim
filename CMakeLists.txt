@@ -17,3 +17,10 @@ add_executable(riscv_ai_sim
 )
 
 target_include_directories(riscv_ai_sim PRIVATE include)
+
+add_executable(test_rob
+    tests/test_rob.cpp
+    src/rob.cpp
+)
+
+target_include_directories(test_rob PRIVATE include)
